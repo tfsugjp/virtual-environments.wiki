@@ -19,15 +19,15 @@ Make Ubuntu 24.04 and 26.04 provisioning repeatable and correct the failures fou
 
 ### PR stack
 
-The layers are independently based on main and can be reviewed in the order shown.
+The layers are reviewed and merged in dependency order.
 
 | Order | Layer | Head branch | Base branch | Related issue | Depends on |
 |---:|---|---|---|---|---|
-| 1 | Permissions and staging | `codex/23-system-permissions` | `main` | [#23](https://github.com/tfsugjp/virtual-environments/issues/23) | — |
-| 2 | APT | `codex/24-apt-provisioning` | `main` | [#24](https://github.com/tfsugjp/virtual-environments/issues/24) | — |
-| 3 | Ansible and cleanup | `codex/25-ansible-validation` | `main` | [#25](https://github.com/tfsugjp/virtual-environments/issues/25) | — |
-| 4 | Software reports | `codex/26-report-versions` | `main` | [#26](https://github.com/tfsugjp/virtual-environments/issues/26) | — |
-| 5 | PowerShell | `codex/27-powershell-rerun` | `main` | [#27](https://github.com/tfsugjp/virtual-environments/issues/27) | — |
+| 1 | Permissions and staging | `codex/stack-23-system-permissions` | `main` | [#23](https://github.com/tfsugjp/virtual-environments/issues/23) | — |
+| 2 | APT | `codex/stack-24-apt-provisioning` | `codex/stack-23-system-permissions` | [#24](https://github.com/tfsugjp/virtual-environments/issues/24) | 1 |
+| 3 | Ansible and cleanup | `codex/stack-25-ansible-validation` | `codex/stack-24-apt-provisioning` | [#25](https://github.com/tfsugjp/virtual-environments/issues/25) | 2 |
+| 4 | Software reports | `codex/stack-26-report-versions` | `codex/stack-25-ansible-validation` | [#26](https://github.com/tfsugjp/virtual-environments/issues/26) | 3 |
+| 5 | PowerShell | `codex/stack-27-powershell-rerun` | `codex/stack-26-report-versions` | [#27](https://github.com/tfsugjp/virtual-environments/issues/27) | 4 |
 
 ## Background
 
@@ -35,11 +35,11 @@ Isolated builds exposed broad permission changes, non-repeatable staging and ins
 
 ## Design
 
-Preserve system directory permissions. Grant tool-cache writes through a dedicated group for the existing `gha-runner` and `agent` accounts, with root ownership and no world write access. Handle staged files safely on repeated runs. Preserve APT exit codes and mirror priorities, pass required Ansible environments and retain runtime directories during cleanup. Validate each reported version and preserve differences between versions sharing an extracted key. Accept an existing valid PowerShell link and report conflicting paths.
+Preserve system directory permissions. Keep the build tool cache root-owned and protected from runner writes. Synchronize missing entries into a separate runtime cache writable by the dedicated group for `gha-runner` and `agent`. Configure the installed runner to use the runtime cache and require explicit permission for service restarts. Validate existing protected trees and stage privileged downloads and installations privately. Stop before modifying an unsafe existing system directory. Preserve APT exit codes and mirror priorities, pass required Ansible environments and retain runtime directories during cleanup. Validate each reported version and preserve differences between versions sharing an extracted key. Accept an existing valid PowerShell link and report conflicting paths.
 
 ## Implementation phases
 
-1. Implement permission and staging changes with isolated regression tests.
+1. Separate build and runtime caches, protect privileged staging, and add isolated regression tests.
 2. Correct APT handling and package selection, then test failure and rerun cases.
 3. Correct shared Ansible tasks and cleanup, then test both release paths.
 4. Correct report validation and comparison, then test multiple versions.
@@ -47,4 +47,4 @@ Preserve system directory permissions. Grant tool-cache writes through a dedicat
 
 ## Verification
 
-Run focused regression tests, syntax checks, and available repository checks. Full image provisioning and manual access checks require separate authorization. Do not modify or restart the existing validation hosts.
+Run focused regression tests, syntax checks, and available repository checks. Full provisioning and service restarts require authorization and protected system directories. Existing directories with unsafe permissions require recovery from a trusted baseline before provisioning. Verify runner access and restart behavior during an authorized maintenance window.
