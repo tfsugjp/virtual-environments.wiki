@@ -8,4 +8,4 @@
 
 | プラン | 日付 | 追跡 | English |
 |---|---|---|---|
-| [Ubuntu のプロビジョニングと検証の再実行を改善する](https://github.com/tfsugjp/virtual-environments/wiki/ubuntu-provisioning-validation_ja) | 2026-12-20 | [#22](https://github.com/tfsugjp/virtual-environments/issues/22) | [English](https://github.com/tfsugjp/virtual-environments/wiki/ubuntu-provisioning-validation) |
+| [Ubuntu のプロビジョニングと検証の再実行を改善する](https://github.com/tfsugjp/virtual-environments/wiki/ubuntu-provisioning-validation_ja) | 2026-12-21 | [#22](https://github.com/tfsugjp/virtual-environments/issues/22) | [English](https://github.com/tfsugjp/virtual-environments/wiki/ubuntu-provisioning-validation) |

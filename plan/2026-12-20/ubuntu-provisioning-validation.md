@@ -48,3 +48,18 @@ Preserve system directory permissions. Keep the build tool cache root-owned and 
 ## Verification
 
 Run focused regression tests, syntax checks, and available repository checks. Full provisioning and service restarts require authorization and protected system directories. Existing directories with unsafe permissions require recovery from a trusted baseline before provisioning. Verify runner access and restart behavior during an authorized maintenance window.
+
+## Follow-up for existing hosts
+
+The approved follow-up covers protected staging, repeatable PowerShell installation, and deployment to two existing Ubuntu hosts. Preserve unrelated logs and temporary files. Wait for active jobs, stop runners, back up and verify the baseline, and restore the original service state. Reboot hosts sequentially only when required.
+
+The earlier PR stack above has been merged. The follow-up uses the following review order.
+
+| Order | Layer | Head branch | Base branch | Related issue | Depends on |
+|---:|---|---|---|---|---|
+| 1 | Design | `codex/22-provisioning-design` | `main` | [#23](https://github.com/tfsugjp/virtual-environments/issues/23) | — |
+| 2 | Protected staging and live hosts with tests | `codex/22-provisioning-fix` | `codex/22-provisioning-design` | [#23](https://github.com/tfsugjp/virtual-environments/issues/23) | 1 |
+| 3 | PowerShell with tests | `codex/22-powershell-rerun` | `codex/22-provisioning-fix` | [#27](https://github.com/tfsugjp/virtual-environments/issues/27) | 2 |
+| 4 | Operations guide | `codex/22-provisioning-guide` | `codex/22-powershell-rerun` | [#22](https://github.com/tfsugjp/virtual-environments/issues/22) | 3 |
+
+Verify both release playbooks and regression suites, then deploy and repeat on each host. Record the commit, service health and any unverified fresh-image checks on the issues.

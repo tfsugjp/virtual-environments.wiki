@@ -8,4 +8,4 @@ Implementation plans for this repository are organized by subject. Each plan lin
 
 | Plan | Date | Tracking | 日本語 |
 |---|---|---|---|
-| [Harden repeatable Ubuntu provisioning and validation](https://github.com/tfsugjp/virtual-environments/wiki/ubuntu-provisioning-validation) | 2026-12-20 | [#22](https://github.com/tfsugjp/virtual-environments/issues/22) | [日本語](https://github.com/tfsugjp/virtual-environments/wiki/ubuntu-provisioning-validation_ja) |
+| [Harden repeatable Ubuntu provisioning and validation](https://github.com/tfsugjp/virtual-environments/wiki/ubuntu-provisioning-validation) | 2026-12-21 | [#22](https://github.com/tfsugjp/virtual-environments/issues/22) | [日本語](https://github.com/tfsugjp/virtual-environments/wiki/ubuntu-provisioning-validation_ja) |
