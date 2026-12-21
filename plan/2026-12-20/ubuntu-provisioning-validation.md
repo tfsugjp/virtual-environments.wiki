@@ -51,15 +51,14 @@ Run focused regression tests, syntax checks, and available repository checks. Fu
 
 ## Follow-up for existing hosts
 
-The approved follow-up covers protected staging, repeatable PowerShell installation, and deployment to two existing Ubuntu hosts. Preserve unrelated logs and temporary files. Wait for active jobs, stop runners, back up and verify the baseline, and restore the original service state. Reboot hosts sequentially only when required.
+The approved follow-up covers protected staging, repeatable PowerShell installation, and deployment to two existing Ubuntu hosts. Restore verified system directory modes and rebuild the six managed tool trees from trusted sources without backing up their existing contents. Keep unrelated files and logs. Use a protected directory for privileged commands and exclude the shared local binary directories from privileged searches. Wait for active jobs, stop runners, and process hosts sequentially. Restore the previous service states after validation. Keep runners stopped and retain maintenance records on failure. Reboot only when required. On Ubuntu 24.04, allow the approved PowerShell downgrade only after APT simulation confirms that no other packages change or are removed.
 
 The earlier PR stack above has been merged. The follow-up uses the following review order.
 
 | Order | Layer | Head branch | Base branch | Related issue | Depends on |
 |---:|---|---|---|---|---|
 | 1 | Design | `codex/22-provisioning-design` | `main` | [#23](https://github.com/tfsugjp/virtual-environments/issues/23) | — |
-| 2 | Protected staging and live hosts with tests | `codex/22-provisioning-fix` | `codex/22-provisioning-design` | [#23](https://github.com/tfsugjp/virtual-environments/issues/23) | 1 |
-| 3 | PowerShell with tests | `codex/22-powershell-rerun` | `codex/22-provisioning-fix` | [#27](https://github.com/tfsugjp/virtual-environments/issues/27) | 2 |
-| 4 | Operations guide | `codex/22-provisioning-guide` | `codex/22-powershell-rerun` | [#22](https://github.com/tfsugjp/virtual-environments/issues/22) | 3 |
+| 2 | Protected staging, live hosts and PowerShell with tests | `codex/22-provisioning-fix` | `codex/22-provisioning-design` | [#23](https://github.com/tfsugjp/virtual-environments/issues/23), [#27](https://github.com/tfsugjp/virtual-environments/issues/27) | 1 |
+| 3 | Operations guide | `codex/22-provisioning-guide` | `codex/22-provisioning-fix` | [#22](https://github.com/tfsugjp/virtual-environments/issues/22) | 2 |
 
 Verify both release playbooks and regression suites, then deploy and repeat on each host. Record the commit, service health and any unverified fresh-image checks on the issues.

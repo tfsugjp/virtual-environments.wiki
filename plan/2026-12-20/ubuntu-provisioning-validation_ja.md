@@ -51,15 +51,14 @@ Ubuntu 24.04 と 26.04 のプロビジョニングを再実行可能にし、隔
 
 ## 既存ホストへの追加対応
 
-承認された追加対応では、保護された配置、PowerShell の再実行、既存の Ubuntu ホスト 2 台への展開を扱います。他のサービスのログと一時ファイルを保持します。実行中のジョブを待ち、ランナーを停止し、バックアップと基準を確認してから元のサービス状態に戻します。必要な場合のみ順次再起動します。
+承認された追加対応では、保護された配置、PowerShell の再実行、既存の Ubuntu ホスト 2 台への展開を扱います。検証済みのシステムディレクトリ権限を復元し、管理対象の 6 ツリーを既存内容のバックアップなしで信頼できる配布元から再構築します。無関係なファイルとログは保持します。特権コマンドを保護領域に配置し、共有ローカルバイナリのディレクトリを特権探索先から除外します。実行中のジョブを待ち、ランナーを停止して順次処理します。検証後に元のサービス状態へ戻します。失敗時はランナーを停止したまま保守記録を保持します。必要な場合のみ再起動します。Ubuntu 24.04 の承認済み PowerShell 降格は、APT の事前検査で他のパッケージの変更や削除がない場合に限ります。
 
 上記の PR はマージ済みです。追加対応は次の順序でレビューします。
 
 | 順序 | 層 | Head branch | Base branch | 関連 Issue | 依存先 |
 |---:|---|---|---|---|---|
 | 1 | 設計 | `codex/22-provisioning-design` | `main` | [#23](https://github.com/tfsugjp/virtual-environments/issues/23) | — |
-| 2 | 保護された配置と稼働中ホスト対応、テスト | `codex/22-provisioning-fix` | `codex/22-provisioning-design` | [#23](https://github.com/tfsugjp/virtual-environments/issues/23) | 1 |
-| 3 | PowerShell とテスト | `codex/22-powershell-rerun` | `codex/22-provisioning-fix` | [#27](https://github.com/tfsugjp/virtual-environments/issues/27) | 2 |
-| 4 | 運用ガイド | `codex/22-provisioning-guide` | `codex/22-powershell-rerun` | [#22](https://github.com/tfsugjp/virtual-environments/issues/22) | 3 |
+| 2 | 保護された配置、稼働中ホスト、PowerShell とテスト | `codex/22-provisioning-fix` | `codex/22-provisioning-design` | [#23](https://github.com/tfsugjp/virtual-environments/issues/23)、[#27](https://github.com/tfsugjp/virtual-environments/issues/27) | 1 |
+| 3 | 運用ガイド | `codex/22-provisioning-guide` | `codex/22-provisioning-fix` | [#22](https://github.com/tfsugjp/virtual-environments/issues/22) | 2 |
 
 両リリースのプレイブックと回帰テストを検証し、各ホストへ展開して再実行します。コミット、サービス状態、新規イメージで未検証の条件を Issue に記録します。
